@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070504">
+  <title>Invito Digitale Luxury</title>
+  <meta name="description" content="Invito digitale matrimonio luxury con apertura busta, animazioni, RSVP, Maps e regalo.">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="loader" class="loader">
+    <div class="loader__seal">L&amp;S</div>
+    <span>Luxury invitation</span>
+  </div>
+
+  <canvas id="sparkles" aria-hidden="true"></canvas>
+  <button id="audioBtn" class="audio-btn" type="button" aria-label="Attiva o disattiva audio">♪</button>
+
+  <section id="envelopeScreen" class="envelope-screen" aria-label="Apertura invito">
+    <img src="assets/img/envelope.jpg" alt="Busta luxury con sigillo" class="envelope-img">
+    <div class="letter-peek" aria-hidden="true">
+      <span class="letter-peek__mono" data-config="monogramma">L&amp;S</span>
+      <span data-config="nome1">Ludovica</span>
+      <small>&amp;</small>
+      <span data-config="nome2">Sebastiano</span>
+    </div>
+    <button id="openInvite" class="open-button" type="button">
+      <span>Tocca per aprire</span>
+    </button>
+  </section>
+
+  <main id="site" class="site" hidden>
+    <header class="section hero" id="home">
+      <div class="bg bg--hero"></div>
+      <div class="hero__content reveal">
+        <div class="wax-mini" data-config="monogramma">L&amp;S</div>
+        <p class="kicker">Ci sposiamo</p>
+        <h1><span data-config="nome1">Ludovica</span><i>&amp;</i><span data-config="nome2">Sebastiano</span></h1>
+        <p class="date" data-config="dataTesto">21 Giugno 2027</p>
+        <p class="scroll-hint">Scorri per continuare</p>
+      </div>
+    </header>
+
+    <section class="section details" id="details">
+      <div class="bg bg--details"></div>
+      <div class="section-inner">
+        <div class="block glass reveal">
+          <p class="kicker">Il grande giorno si avvicina</p>
+          <h2>Conto alla rovescia</h2>
+          <div class="countdown" id="countdown">
+            <div><strong>00</strong><span>Giorni</span></div>
+            <div><strong>00</strong><span>Ore</span></div>
+            <div><strong>00</strong><span>Minuti</span></div>
+            <div><strong>00</strong><span>Secondi</span></div>
+          </div>
+        </div>
+
+        <div class="block venue-card reveal">
+          <p class="kicker">Dove ci troviamo</p>
+          <h2>La location</h2>
+          <p class="muted">Tutto quello che devi sapere per raggiungerci</p>
+          <div class="venue-photo">
+            <img src="assets/img/venue.jpg" alt="Location matrimonio vista mare">
+            <div class="venue-caption">
+              <strong data-config="venue">Villa Aurea</strong>
+              <span data-config="indirizzo">Tenuta sul Mare, Località Belvedere 18, Taormina</span>
+              <span data-config="orario">Dalle 17:00 alle 02:00</span>
+            </div>
+          </div>
+          <div class="actions">
+            <a id="mapsLink" class="btn" href="#" target="_blank" rel="noreferrer">Apri in Maps</a>
+            <button id="saveDate" class="btn btn--gold" type="button">Salva la data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section invite-copy" id="invite-copy">
+      <div class="section-inner">
+        <div class="intro-copy reveal">
+          <p class="kicker">Siamo felici di invitarti</p>
+          <h2>Una notte sul mare, tra luci, fiori e promesse.</h2>
+          <p>Dopo un lungo viaggio insieme, abbiamo deciso di scrivere il capitolo più bello della nostra storia. Sarà un onore averti al nostro fianco in questo giorno così speciale.</p>
+          <span class="signature"><span data-config="nome1">Ludovica</span> &amp; <span data-config="nome2">Sebastiano</span></span>
+        </div>
+        <div class="quick-nav reveal">
+          <a href="#details"><b>⌖</b><span>Dove & quando</span></a>
+          <a href="#program"><b>▦</b><span>Programma</span></a>
+          <button id="openRsvpQuick" type="button"><b>✉</b><span>Conferma presenza</span></button>
+          <a href="#faq"><b>?</b><span>Domande frequenti</span></a>
+        </div>
+        <div class="gallery reveal">
+          <img src="assets/img/gallery-1.jpg" alt="Cena luxury al tramonto">
+          <img src="assets/img/gallery-2.jpg" alt="Terrazza matrimonio vista mare">
+          <img src="assets/img/gallery-3.jpg" alt="Allestimento con candele">
+          <img src="assets/img/gallery-4.jpg" alt="Dettagli location matrimonio">
+        </div>
+      </div>
+    </section>
+
+    <section class="section program" id="program">
+      <div class="bg bg--program"></div>
+      <div class="section-inner">
+        <div class="block program-card reveal">
+          <p class="kicker">La nostra giornata</p>
+          <h2>Programma</h2>
+          <div class="timeline" id="timeline"></div>
+        </div>
+
+        <div class="block rsvp-card reveal">
+          <p class="kicker">Conferma la tua presenza</p>
+          <h2>RSVP</h2>
+          <p class="muted">Ci aiuterai a organizzare tutto alla perfezione.</p>
+          <div class="notice">Si prega di confermare la presenza entro il <b data-config="deadlineRSVP">10 Giugno 2027</b>, grazie!</div>
+          <button id="openRsvp" class="rsvp-main" type="button">Conferma presenza</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-gifts" id="faq">
+      <div class="bg bg--faq"></div>
+      <div class="section-inner grid-2">
+        <div class="block faq-card reveal">
+          <p class="kicker">Mai dei dubbi?</p>
+          <h2>Domande frequenti</h2>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+
+        <div class="block gift-card reveal">
+          <p class="kicker">Con tutto il nostro affetto</p>
+          <h2>Regali</h2>
+          <p class="muted" id="giftText"></p>
+          <button id="revealGift" class="gift-box" type="button">
+            <span>Contributo libero</span>
+            <em>premi per rivelare</em>
+            <strong id="ibanValue">•••• •••• •••• ••••</strong>
+            <small id="ibanMeta"></small>
+          </button>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <p>Vi aspettiamo.</p>
+        <span><span data-config="nome1">Ludovica</span> &amp; <span data-config="nome2">Sebastiano</span> · <span data-config="dataTesto">21 Giugno 2027</span></span>
+      </footer>
+    </section>
+  </main>
+
+  <div class="modal" id="rsvpModal" aria-hidden="true">
+    <button class="modal__backdrop" data-close-modal type="button" aria-label="Chiudi"></button>
+    <div class="modal__card">
+      <button class="modal__close" data-close-modal type="button">×</button>
+      <p class="kicker">RSVP</p>
+      <h2>Conferma presenza</h2>
+      <form id="rsvpForm" class="rsvp-form">
+        <label>Nome e cognome
+          <input required name="nome" placeholder="Scrivi nome e cognome">
+        </label>
+        <label>Numero ospiti
+          <select name="ospiti"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+        </label>
+        <label>Allergie o messaggio
+          <textarea name="note" rows="4" placeholder="Scrivi qui"></textarea>
+        </label>
+        <button class="btn btn--gold" type="submit">Invia su WhatsApp</button>
+        <button class="btn" id="emailRsvp" type="button">Invia via email</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

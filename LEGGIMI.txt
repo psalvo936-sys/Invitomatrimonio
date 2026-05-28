@@ -1,0 +1,29 @@
+SITO INVITO DIGITALE LUXURY — VERSIONE SUPREMA
+
+Apri:
+- index.html
+
+È già pronto per essere inviato agli invitati o caricato online.
+
+Incluso:
+- apertura con busta e sigillo
+- animazioni ingresso
+- sparkles luxury
+- audio ambient attivabile
+- countdown live
+- location + pulsante Maps
+- salva la data
+- testo invito
+- gallery
+- programma
+- RSVP con WhatsApp/email
+- FAQ apribili
+- regalo con reveal IBAN e copia automatica
+
+Personalizzazione:
+- apri config.js
+- cambia nomi, data, location, numero WhatsApp, email, IBAN e testi.
+
+Immagini:
+- tutte le immagini sono nella cartella assets/img
+- per un cliente reale puoi sostituirle mantenendo gli stessi nomi file.
